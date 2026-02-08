@@ -3,13 +3,20 @@
 
 $VERBOSE = true
 
+require 'sinatra'
+require 'pry'
+
 # stdlib
 require 'pathname'
+
+require_relative 'rouge_reloader'
 
 class VisualTestApp < Sinatra::Application
   BASE = Pathname.new(__dir__)
   SAMPLES = BASE.join('samples')
   ROOT = BASE.parent.parent
+
+  RougeReloader.install!(:Rouge, ROOT.to_s, 'lib/rouge.rb')
 
   DEMOS = ROOT.join('lib/rouge/demos')
 
@@ -58,6 +65,7 @@ class VisualTestApp < Sinatra::Application
   end
 
   before do
+    RougeReloader.reload!
     Rouge::Lexer.enable_debug!
     Rouge::Formatter.enable_escape! if params[:escape]
 
