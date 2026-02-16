@@ -1,0 +1,8 @@
+(fn mapvals [f t]
+  (let [out {}]
+    (each [k v (pairs t)]
+      (tset out k (f v)))
+    out))
+
+(local opts {:verbose true :limit 3})
+(print :opts opts :values (mapvals tostring {:a 1 :b 2}))
